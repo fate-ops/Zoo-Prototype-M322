@@ -39,13 +39,12 @@ Eine Person übernimmt die Rolle eines Elternteils mit zwei Kindern. Die anderen
 2. Öffne den Klassenplan. Finde den Treffpunkt und markiere eine Aufgabe als erledigt.
 3. Erstelle zwei Demo-Tickets. Gib erst `falsch`, dann `familie@beispiel.ch` ein. Prüfe die Meldung am Feld, das Total auf der Bestätigung und den Weg zurück zum Formular.
 
-Erkennt die Person ihre Möglichkeiten? Ist die Wirkung einer Aktion sichtbar? Findet sie zurück oder kann sie einen Fehler selbst korrigieren? Pro Screen höchstens einen Befund in einem Satz festhalten. Verwende dafür die neun Zeilen der Tabelle und keine Namen.
+Erkennt die Person ihre Möglichkeiten? Ist die Wirkung einer Aktion sichtbar? Findet sie zurück oder kann sie einen Fehler selbst korrigieren? Haltet pro Screen höchstens einen Befund in einem Satz fest. Im Gruppenboard gibt es neben jedem Screenshot ein Feld dafür. Benutzt keine Namen. [Gruppen-Walkthrough in Miro](https://miro.com/app/board/uXjVHsaa-wc=/?moveToWidget=3458764692913995920)
 
 ## Quellen
 
 - [Zooh! · Screen-Übersicht und React-Übergabe in Miro](https://miro.com/app/board/uXjVHsaa-wc=/?moveToWidget=3458764689299446896)
 - Das Elefantenmotiv `public/elefant.webp` wurde mit OpenAI ImageGen erstellt. Der Bildprompt steht in den Metadaten der Datei.
-"# Zoo-Prototype-M322"
 
 ## Aufgabe 6.1 mit Expo
 

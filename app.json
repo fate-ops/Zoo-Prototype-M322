@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "Zooh!",
+    "slug": "zooh-m322",
+    "scheme": "zooh-m322",
+    "version": "1.0.0",
+    "orientation": "default",
+    "userInterfaceStyle": "light",
+    "plugins": [
+      "expo-router"
+    ],
+    "web": {
+      "output": "static",
+      "bundler": "metro"
+    }
+  }
+}

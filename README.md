@@ -45,4 +45,18 @@ Erkennt die Person ihre Möglichkeiten? Ist die Wirkung einer Aktion sichtbar? F
 
 - [Zooh! · Screen-Übersicht und React-Übergabe in Miro](https://miro.com/app/board/uXjVHsaa-wc=/?moveToWidget=3458764689299446896)
 - Das Elefantenmotiv `public/elefant.webp` wurde mit OpenAI ImageGen erstellt. Der Bildprompt steht in den Metadaten der Datei.
-"# Zoo-Prototype-M322" 
+"# Zoo-Prototype-M322"
+
+## Aufgabe 6.1 mit Expo
+
+Die neun Expo-Routen liegen direkt unter `app/` und verwenden die Pfade aus der Tabelle oben. Installiere die Abhängigkeiten einmal mit `npm ci` im Zooh-Projektordner.
+
+| Befehl im Projektordner | Startet |
+| --- | --- |
+| `npm run dev` | Vite-Klickprototyp für Aufgabe 6.2 |
+| `npm run web` | Expo-Prototyp für Aufgabe 6.1 im Browser |
+| `npm start` | Expo mit QR-Code für eine zu SDK 56 passende Expo-Go-Version |
+
+Ein Expo-Export lässt sich mit `npm run build:expo` erstellen. [Expo Router](https://docs.expo.dev/versions/v56.0.0/sdk/router/)
+
+Die Testaufgaben und Entscheidungskriterien stehen in der [Annahmen-Map](ANNAHMEN-MAP.md).

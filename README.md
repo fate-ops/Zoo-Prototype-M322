@@ -49,7 +49,7 @@ Erkennt die Person ihre Möglichkeiten? Ist die Wirkung einer Aktion sichtbar? F
 
 ## Aufgabe 6.1 mit Expo
 
-Die neun Expo-Routen liegen direkt unter `app/` und verwenden die Pfade aus der Tabelle oben. Installiere die Abhängigkeiten einmal mit `npm ci` im Zooh-Projektordner.
+Die neun Expo-Routen liegen direkt unter `src/app/` und verwenden die Pfade aus der Tabelle oben. Installiere die Abhängigkeiten einmal mit `npm ci` im Zooh-Projektordner.
 
 | Befehl im Projektordner | Startet |
 | --- | --- |
@@ -59,4 +59,4 @@ Die neun Expo-Routen liegen direkt unter `app/` und verwenden die Pfade aus der 
 
 Ein Expo-Export lässt sich mit `npm run build:expo` erstellen. [Expo Router](https://docs.expo.dev/versions/v56.0.0/sdk/router/)
 
-Die Testaufgaben und Entscheidungskriterien stehen in der [Annahmen-Map](ANNAHMEN-MAP.md).
+Für die Abgabe 6.1 stehen der [Expo-Startscreen](screenshots/6.1-expo-start.png), die [Annahmen-Map V2 in Miro](https://miro.com/app/board/uXjVHsaa-wc=/?moveToWidget=3458764692912898399) und die [Hypothesen und Testszenarien im Repo](ANNAHMEN-MAP.md) bereit.

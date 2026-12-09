@@ -61,11 +61,11 @@ Das Raster gibt volle Punkte für **5 bis 8 Key Screens**. Aktuell sind es 9. Vo
 
 Ein Gruppenprototyp, drei Zuständigkeiten. So kann jede Person «ihren» Screen erklären, und Beiträge sind in Repo und Board sichtbar.
 
-| Teil | Screens | Annahmen | Person |
+| Teil | Screens | Annahmen | Zuständigkeit |
 |---|---|---|---|
-| 1 Planen und Rückweg | Planen, Karte, Rückweg | A1 Orientierung, A3 Zeitbudget | Hassan |
-| 2 Unterwegs | Tierdetail (mit Alternative), Pausen | A2 Bedürfnisse, A6 Erlebnis erhalten | Fatlind |
-| 3 Gruppe und Eintritt | Start, Klassenplan, Ticket | A4 Aufsicht, A5 Ticket offline | Kay |
+| 1 Planen und Rückweg | Planen, Karte, Rückweg | A1 Orientierung, A3 Zeitbudget | Rolle 1 |
+| 2 Unterwegs | Tierdetail (mit Alternative), Pausen | A2 Bedürfnisse, A6 Erlebnis erhalten | Rolle 2 |
+| 3 Gruppe und Eintritt | Start, Klassenplan, Ticket | A4 Aufsicht, A5 Ticket offline | Rolle 3 |
 
 Jede Person macht in ihrem Teil selbst:
 

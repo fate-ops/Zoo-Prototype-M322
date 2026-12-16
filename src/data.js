@@ -10,6 +10,7 @@ export const stopps = [
 export const fussweg = 10
 export const pufferMinuten = 10
 export const ticketpreis = 30
+export const kinderpreis = 15
 export const ticketLimit = 10
 
 export function dauerMitPuffer(puffer) {

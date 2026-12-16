@@ -44,7 +44,8 @@ export default function App() {
   const [pauseErledigt, setPauseErledigt] = useState(false)
   const [besuchErledigt, setBesuchErledigt] = useState(false)
   const [checks, setChecks] = useState([false, false, false])
-  const [anzahl, setAnzahl] = useState(1)
+  const [erwachsene, setErwachsene] = useState(1)
+  const [kinder, setKinder] = useState(0)
   const [email, setEmail] = useState('')
 
   useEffect(() => {
@@ -67,7 +68,7 @@ export default function App() {
       return
     }
     const query = new URLSearchParams(location.search)
-    if (pathname === '/ticket' && query.has('anzahl')) {
+    if (pathname === '/ticket' && query.has('total')) {
       navigate('/ticket', { replace: true })
       return
     }
@@ -111,7 +112,7 @@ export default function App() {
           <Route path="/pausen" element={<Pause standardPuffer={puffer} auftragErledigt={auftragErledigt} setPauseErledigt={setPauseErledigt} />} />
           <Route path="/rueckweg" element={<Rueckweg standardPuffer={puffer} besuchErledigt={besuchErledigt} setBesuchErledigt={setBesuchErledigt} />} />
           <Route path="/klassenplan" element={<Klassenplan checks={checks} setChecks={setChecks} puffer={puffer} />} />
-          <Route path="/ticket" element={<TicketScreen anzahl={anzahl} setAnzahl={setAnzahl} email={email} setEmail={setEmail} />} />
+          <Route path="/ticket" element={<TicketScreen erwachsene={erwachsene} setErwachsene={setErwachsene} kinder={kinder} setKinder={setKinder} email={email} setEmail={setEmail} />} />
           <Route path="*" element={<UnbekannterScreen />} />
         </Routes>
       </main>

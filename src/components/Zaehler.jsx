@@ -1,7 +1,7 @@
 import { Minus, Plus } from 'lucide-react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 
-export default function Zaehler({ label, wert, onChange, min = 0, max = 10 }) {
+export default function Zaehler({ label, preis, wert, onChange, min = 0, max = 10 }) {
   function button(Icon, accessibleName, step, disabled) {
     return (
       <Pressable
@@ -25,7 +25,10 @@ export default function Zaehler({ label, wert, onChange, min = 0, max = 10 }) {
 
   return (
     <View style={styles.row}>
-      <Text style={styles.label}>{label}</Text>
+      <View>
+        <Text style={styles.label}>{label}</Text>
+        <Text style={styles.preis}>{preis}</Text>
+      </View>
       <View style={styles.controls}>
         {button(Minus, 'verringern', -1, wert <= min)}
         <Text style={styles.value} accessibilityLabel={label + ': ' + wert}>{wert}</Text>
@@ -38,10 +41,11 @@ export default function Zaehler({ label, wert, onChange, min = 0, max = 10 }) {
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' },
   label: { fontFamily: 'Open Sans Variable', fontSize: 15, fontWeight: '700', color: '#192b21' },
+  preis: { fontFamily: 'Open Sans Variable', fontSize: 13, color: '#4d6356' },
   controls: { flexDirection: 'row', gap: 4, alignItems: 'center' },
   button: {
-    width: 44,
-    height: 44,
+    width: 48,
+    height: 48,
     borderRadius: 9,
     borderColor: '#9daa9b',
     borderWidth: 1,

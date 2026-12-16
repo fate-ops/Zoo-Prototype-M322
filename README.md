@@ -29,7 +29,7 @@ Start → Besuch planen → Karte → Elefanten → Pause → Karte / Regenwald 
 | Klassenplan | `/klassenplan` | [08-klassenplan.png](screenshots/08-klassenplan.png) | |
 | Ticket | `/ticket` | [09-ticket.png](screenshots/09-ticket.png) | |
 
-Der Switch ändert die Beispielroute sofort von 90 auf 80 Minuten und gibt die Auswahl als URL-Parameter an die Karte weiter. Das Ticket-Total ergibt sich aus Anzahl × CHF 30. Die Bestätigung übernimmt Anzahl und Total aus der URL. Die E-Mail bleibt während der aktuellen Sitzung im Formular und erscheint nicht in der URL.
+Der Switch ändert die Beispielroute sofort von 90 auf 80 Minuten und gibt die Auswahl als URL-Parameter an die Karte weiter. Das Demo-Total ergibt sich aus CHF 30 je erwachsene Person und CHF 15 je Kind. Die Bestätigung zeigt beide Ticketarten und das daraus berechnete Total. Über «Ticketauswahl ändern» gelangst du mit der Auswahl zurück zum Formular. Die E-Mail bleibt während der aktuellen Sitzung im Formular und erscheint nicht in der URL.
 
 ## Walkthrough in der Gruppe
 
@@ -37,7 +37,7 @@ Eine Person übernimmt die Rolle eines Elternteils mit zwei Kindern. Die anderen
 
 1. Plane 90 Minuten ein, öffne den ersten Tierstopp und finde einen Auftrag für den Fall, dass der Elefant nicht zu sehen ist. Lege danach eine Pause ein und beende den Besuch über den Rückweg.
 2. Öffne den Klassenplan. Finde den Treffpunkt und markiere eine Aufgabe als erledigt.
-3. Erstelle zwei Demo-Tickets. Gib erst `falsch`, dann `familie@beispiel.ch` ein. Prüfe die Meldung am Feld, das Total auf der Bestätigung und den Weg zurück zum Formular.
+3. Erstelle ein Demo-Ticket für zwei Erwachsene und ein Kind. Gib erst `falsch`, dann `familie@beispiel.ch` ein. Prüfe die Meldung am Feld, das Total auf der Bestätigung und den Weg zurück zum Formular.
 
 Erkennt die Person ihre Möglichkeiten? Ist die Wirkung einer Aktion sichtbar? Findet sie zurück oder kann sie einen Fehler selbst korrigieren? Haltet pro Screen höchstens einen Befund in einem Satz fest. Im Gruppenboard gibt es neben jedem Screenshot ein Feld dafür. Benutzt keine Namen. [Gruppen-Walkthrough in Miro](https://miro.com/app/board/uXjVHsaa-wc=/?moveToWidget=3458764692913995920)
 
@@ -59,3 +59,8 @@ Die neun Expo-Routen liegen direkt unter `src/app/` und verwenden die Pfade aus 
 Ein Expo-Export lässt sich mit `npm run build:expo` erstellen. [Expo Router](https://docs.expo.dev/versions/v56.0.0/sdk/router/)
 
 Für die Abgabe 6.1 stehen der [Expo-Startscreen](screenshots/6.1-expo-start.png), die [Annahmen-Map V2 in Miro](https://miro.com/app/board/uXjVHsaa-wc=/?moveToWidget=3458764692912898399) und die [Hypothesen und Testszenarien im Repo](ANNAHMEN-MAP.md) bereit.
+
+## Aufgaben 7.1 und 7.2
+
+- [Expert Review mit Hallway-Rollenspiel](docs/Zooh-7.1-Expert-Review.pdf). Das Protokoll enthält die priorisierten Befunde, Quick Fixes und simulierten Hallway-Notizen.
+- [Usability-Testplan](docs/Zooh-7.2-Usability-Testplan.pdf). Die Druckbögen für Protokoll und SUS stehen auf Seite 3 und 4.

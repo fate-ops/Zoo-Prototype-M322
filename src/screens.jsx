@@ -11,7 +11,7 @@ import RouteMap from './components/RouteMap.jsx'
 import Zaehler from './components/Zaehler.jsx'
 import { AppLink } from './navigation.jsx'
 import { useFlowNavigation } from './navigation.js'
-import { chf, dauerMitPuffer, fussweg, pufferLesen, pufferMinuten, stopps, ticketLimit, ticketpreis } from './data.js'
+import { chf, dauerMitPuffer, fussweg, pufferLesen, pufferMinuten, stopps, kinderpreis, ticketLimit, ticketpreis } from './data.js'
 
 function Einleitung({ titel, children }) {
   return <div className="intro"><h1 tabIndex={-1}>{titel}</h1>{children && <p>{children}</p>}</div>
@@ -310,7 +310,7 @@ export function Klassenplan({ checks, setChecks, puffer }) {
   )
 }
 
-export function TicketScreen({ anzahl, setAnzahl, email, setEmail }) {
+export function TicketScreen({ erwachsene, setErwachsene, kinder, setKinder, email, setEmail }) {
   const [params] = useSearchParams()
   const weiter = useFlowNavigation()
   const [beruehrt, setBeruehrt] = useState(false)
@@ -319,16 +319,35 @@ export function TicketScreen({ anzahl, setAnzahl, email, setEmail }) {
   const fehler = beruehrt && !emailGueltig
     ? 'Bitte gib eine vollständige E-Mail-Adresse ein, z. B. name@beispiel.ch.'
     : undefined
-  const total = anzahl * ticketpreis
+  const anzahl = erwachsene + kinder
+  const total = erwachsene * ticketpreis + kinder * kinderpreis
   const bereit = anzahl > 0 && emailGueltig
-  const bestaetigteAnzahl = Number(params.get('anzahl'))
-  const bestaetigtesTotal = Number(params.get('total'))
-  const bestaetigt = Number.isInteger(bestaetigteAnzahl) && bestaetigteAnzahl > 0 &&
-    bestaetigteAnzahl <= ticketLimit && bestaetigtesTotal === bestaetigteAnzahl * ticketpreis
+
+  // Ältere Demo-Ticket-Links enthalten nur die Anzahl zum bisherigen Einheitspreis.
+  const alterLink = !params.has('erwachsene') && !params.has('kinder') && params.has('anzahl')
+  const bestaetigteErwachsene = Number(params.get(alterLink ? 'anzahl' : 'erwachsene'))
+  const bestaetigteKinder = Number(params.get('kinder'))
+  const bestaetigteAnzahl = bestaetigteErwachsene + bestaetigteKinder
+  const bestaetigtesTotal = bestaetigteErwachsene * ticketpreis + bestaetigteKinder * kinderpreis
+  const bestaetigt = (alterLink || (params.has('erwachsene') && params.has('kinder'))) &&
+    Number.isInteger(bestaetigteErwachsene) && bestaetigteErwachsene >= 0 &&
+    Number.isInteger(bestaetigteKinder) && bestaetigteKinder >= 0 &&
+    bestaetigteAnzahl > 0 && bestaetigteAnzahl <= ticketLimit &&
+    Number(params.get('total')) === bestaetigtesTotal
 
   function ticketErstellen() {
     setBeruehrt(true)
-    if (bereit) weiter('/ticket?anzahl=' + anzahl + '&total=' + total)
+    if (bereit) {
+      const auswahl = new URLSearchParams({ erwachsene, kinder, total })
+      weiter('/ticket?' + auswahl.toString())
+    }
+  }
+
+  function auswahlAendern() {
+    setErwachsene(bestaetigteErwachsene)
+    setKinder(bestaetigteKinder)
+    setBeruehrt(false)
+    weiter('/ticket')
   }
 
   if (bestaetigt) {
@@ -338,7 +357,8 @@ export function TicketScreen({ anzahl, setAnzahl, email, setEmail }) {
           <Einleitung titel="Dein Demo-Ticket">Dein Muster ist bereit. Den Eingang findest du auf der Karte.</Einleitung>
           <Feedback>Demo-Ticket erstellt.</Feedback>
           <div className="actions">
-            <Aktionslink to="/karte">Eingang in der Übersicht ansehen</Aktionslink>
+            <PrimaerButton onPress={auswahlAendern}>Ticketauswahl ändern</PrimaerButton>
+            <Kurzlink to="/karte" icon={MapPin}>Eingang in der Übersicht ansehen</Kurzlink>
           </div>
         </div>
         <section className="panel ticket-panel">
@@ -346,7 +366,14 @@ export function TicketScreen({ anzahl, setAnzahl, email, setEmail }) {
           <h2>Familienbesuch</h2>
           <p>Muster · nicht gültig</p>
           <dl className="time-breakdown">
-            <div><dt>Tickets</dt><dd>{bestaetigteAnzahl}</dd></div>
+            {alterLink ? (
+              <div><dt>Tickets</dt><dd>{bestaetigteAnzahl}</dd></div>
+            ) : (
+              <>
+                <div><dt>Erwachsene</dt><dd>{bestaetigteErwachsene}</dd></div>
+                <div><dt>Kinder</dt><dd>{bestaetigteKinder}</dd></div>
+              </>
+            )}
             <div><dt>Demo-Total</dt><dd>{chf(bestaetigtesTotal)}</dd></div>
           </dl>
           <p className="muted small">Es wird keine Zahlung ausgelöst und keine E-Mail verschickt.</p>
@@ -364,7 +391,8 @@ export function TicketScreen({ anzahl, setAnzahl, email, setEmail }) {
       </div>
       <section className="panel ticket-panel" aria-label="Ticketformular">
         <h2>Familienbesuch</h2>
-        <Zaehler label="Anzahl Tickets" wert={anzahl} onChange={setAnzahl} max={ticketLimit} />
+        <Zaehler label="Erwachsene" preis={chf(ticketpreis)} wert={erwachsene} onChange={setErwachsene} max={ticketLimit - kinder} />
+        <Zaehler label="Kinder" preis={chf(kinderpreis)} wert={kinder} onChange={setKinder} max={ticketLimit - erwachsene} />
         <div className="ticket-total" role="status"><span>Demo-Total</span><strong>{chf(total)}</strong></div>
         <Feld
           id="ticket-email"
